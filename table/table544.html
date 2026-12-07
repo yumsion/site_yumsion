@@ -11,20 +11,20 @@
   <!-- ===== 导航栏 ===== -->
   <nav id="topNav" class="top-nav">
     <div class="nav-container">
-      <div class="nav-brand">
-        <a href="../index.html" class="nav-logo">🏠 主页</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单">
-        <span class="hamburger"></span>
-        <span class="hamburger"></span>
-        <span class="hamburger"></span>
-      </button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="../index.html" class="nav-link">软件 software</a></li>
-        <li><a href="index.html" class="nav-link active">表格</a></li>
-        <li><a href="#about" class="nav-link">关于</a></li>
-        <li><a href="#contact" class="nav-link">联系</a></li>
-      </ul>
+	<div class="nav-brand">
+	<a href="../index.html" class="nav-logo">🏠 主页</a>
+	</div>
+	<button class="nav-toggle" id="navToggle" aria-label="切换导航菜单">
+	<span class="hamburger"></span>
+	<span class="hamburger"></span>
+	<span class="hamburger"></span>
+	</button>
+	<ul class="nav-menu" id="navMenu">
+	<li><a href="../index.html" class="nav-link">软件 software</a></li>
+	<li><a href="index.html" class="nav-link active">表格</a></li>
+	<li><a href="#about" class="nav-link">关于</a></li>
+	<li><a href="#contact" class="nav-link">联系</a></li>
+	</ul>
     </div>
   </nav>
 
@@ -32,33 +32,33 @@
   <div class="table-container" id="table">
     <!-- 顶部区域：SVG 图标位 + 标题并排 -->
     <div class="header-row">
-      <!-- SVG 占位，通过 <object> 引入公用 SVG，变动同步 -->
-      <div class="svg-placeholder">
-        <object type="image/svg+xml" data="table.svg" class="header-svg" aria-label="公用 SVG 图标">
-          您的浏览器不支持 SVG
-        </object>
-      </div>
-      <h1>table 544 bash postfix</h1>
+	<!-- SVG 占位，通过 <object> 引入公用 SVG，变动同步 -->
+	<div class="svg-placeholder">
+	<object type="image/svg+xml" data="table.svg" class="header-svg" aria-label="公用 SVG 图标">
+	您的浏览器不支持 SVG
+	</object>
+	</div>
+	<h1>table 544 bash postfix</h1>
     </div>
 
     <!-- 筛选区域：输入框 + 重置按钮 -->
     <div class="filter-area">
-      <div class="filter-wrapper">
-        <input type="text" id="filterInput" placeholder="输入关键字筛选内容或分类…" aria-label="筛选表格">
-        <button id="resetFilterBtn" class="reset-btn" type="button" aria-label="清空筛选">重置</button>
-      </div>
+	<div class="filter-wrapper">
+	<input type="text" id="filterInput" placeholder="输入关键字筛选内容或分类…" aria-label="筛选表格">
+	<button id="resetFilterBtn" class="reset-btn" type="button" aria-label="清空筛选">重置</button>
+	</div>
     </div>
 
     <!-- 表格：内容与分类均为静态填写 -->
     <table id="dataTable">
-      <thead>
-        <tr>
-          <th>内容</th>
-          <th>分类</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- 静态数据行，完全在HTML中填充，不通过JS生成 -->
+	<thead>
+	<tr>
+	<th>内容</th>
+	<th>分类</th>
+	</tr>
+	</thead>
+	<tbody>
+	<!-- 静态数据行，完全在HTML中填充，不通过JS生成 -->
     <tr><td><details style="white-space:pre-wrap;"><summary>postfix 应用组件命令</summary>
 postqueue -p #查看队列里的邮件
 postcat -q 425598545B4BA #查看邮件内容
@@ -66,18 +66,368 @@ postsuper -d ALL #刪除所有在 Queue 中的邮件
 postsuper -d ALL deferred #删除曾经发送失败的邮件
 
     </details></td><td>postfix 组件</td></tr>
-        <!-- 分割线 -->
-    <tr><td><details style="white-space:pre-wrap;"><summary>postfix + dovecot</summary>
+	<!-- 分割线 -->
+    <tr><td><details style="white-space:pre-wrap;"><summary>postfix + dovecot 【运行后才补加的记录，可能有执行步骤的缺失】</summary>
 pacman -S postfix dovecot
 https://wiki.archlinux.org/title/Dovecot #dovecot 帮助文档
+
+
+
+apt install postfix dovecot-core dovecot-imapd dovecot-lmtpd
+
+find  /etc/postfix/
+/etc/postfix/catchall-default.regexp.db
+/etc/postfix/sni-domain02.com.pem
+/etc/postfix/sender_transport.db
+/etc/postfix/transport
+/etc/postfix/main.cf
+/etc/postfix/main.cf.proto
+/etc/postfix/sender_transport
+/etc/postfix/transport.db
+/etc/postfix/sni_map.db
+/etc/postfix/generic
+/etc/postfix/vmailbox.db
+/etc/postfix/virtual.db
+/etc/postfix/sni_map
+/etc/postfix/virtual
+/etc/postfix/virtual_domains
+/etc/postfix/master.cf.proto
+/etc/postfix/master.cf
+/etc/postfix/dynamicmaps.cf
+/etc/postfix/generic.db
+/etc/postfix/vmailbox
+/etc/postfix/virtual_domains.db
+/etc/postfix/sni-domain01.com.pem
+/etc/postfix/postfix-files
+/etc/postfix/postfix-files.d
+/etc/postfix/sasl
+/etc/postfix/catchall-default.regexp
+
+
+
+
+mkdir /var/vmail
+
+vim /etc/postfix/main.cf
+
+# 主机名
+myhostname = mail.domain01.com
+mydomain = domain01.com
+myorigin = $mydomain
+
+# 监听
+inet_interfaces = all
+inet_protocols = ipv4
+
+# 关键：本地域仅保留 localhost，不要加你的两个域名
+mydestination = $myhostname, localhost.$mydomain, localhost
+
+#出口映射文件，不使用，使用其他方式
+#smtp_generic_maps = hash:/etc/postfix/generic
+
+
+# 虚拟域名与邮箱映射
+
+
+
+
+# 虚拟域名与邮箱映射
+#virtual_mailbox_domains = domain01.com, domain02.com 或使用下面的方式
+## 开启虚拟域使用hash方式
+virtual_mailbox_domains = hash:/etc/postfix/virtual_domains
+virtual_alias_expansion_limit = 10
+virtual_mailbox_base = /var/vmail
+virtual_mailbox_maps = hash:/etc/postfix/vmailbox #postfix的虚拟账户，和dovecot的都需要添加虚拟账户
+virtual_alias_maps = hash:/etc/postfix/virtual
+virtual_uid_maps = static:5000
+virtual_gid_maps = static:5000
+
+sender_dependent_default_transport_maps = hash:/etc/postfix/sender_transport
+# 在 /etc/postfix/main.cf 中将投递方式指向 Dovecot
+# 使用相对方式即可，该文件会建立在/var/spool/postfix/private/dovecot-lmtp
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+#mailbox_transport = lmtp:unix:private/dovecot-lmtp
+# 默认证书（给不支持SNI的老客户端）
+smtpd_tls_cert_file = /etc/letsencrypt/live/domain01.com/fullchain.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/domain01.com/privkey.pem
+
+
+# 启用 SNI 映射
+tls_server_sni_maps = hash:/etc/postfix/sni_map
+
+# 开启 TLS
+smtpd_tls_security_level = may
+# 来关闭兼容模式（但建议先确认现有配置在新默认值下也能正常工作）。
+compatibility_level = 3.6
+smtpd_tls_loglevel = 1
+alias_maps = hash:/etc/aliases
+
+# 启用 Dovecot 认证
+# 多域名场景（你的情况）：必须将其留空。否则，即使用户输入了 user@domain-a.com，Postfix 也可能错误地将其处理为 user@domain-a.com@你的默认域名，或者剥离掉域名，导致认证后端找不到用户，协商随即终止
+。
+smtpd_sasl_local_domain =
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+# permit_mynetworks：允许本地信任网络（mynetworks）内的机器发信。
+# permit_sasl_authenticated：这是关键，允许通过 Dovecot 认证的用户向外域发信。
+# reject_unauth_destination：拒绝所有未认证且非本地中继的请求，充当安全兜底。
+
+
+vim /etc/postfix/master.cf
+# 添加一个smtp helo处理步骤，用来处理domain02.com的邮件接受自动握手匹配
+smtp-zhang unix - - n - - smtp
+    -o smtp_helo_name=domain02.com
+
+
+groupadd -g 5000 vmail &#x26;&#x26; useradd -g vmail -u 5000 vmail -d /var/vmail
+
+
+
+
+# 虚拟域映射文件
+vim /etc/postfix/virtual_domains 
+domain01.com       ok
+domain02.com        ok
+
+
+# 创建映射文件 /etc/postfix/vmailbox（定义邮箱路径）
+postconf -n virtual_mailbox_maps
+touch /etc/postfix/vmailbox
+chown postfix /etc/postfix/vmailbox
+# 虚拟用户的home，在传递后，不会被dovecot采用
+vim /etc/postfix/vmailbox
+user@domain01.com    domain01.com/user/
+admin@domain02.com domain02.com/admin/
+
+# 执行 postmap /etc/postfix/vmailbox 生成数据库。
+postmap /etc/postfix/vmailbox
+
+
+
+vim /etc/postfix/virtual
+# 创建别名文件 /etc/postfix/virtual（可选，用于将 root 等别名转发）
+# 别名最早，不用创建这个账户，可以直接保存到指定的用户下
+postmaster@domain01.com root@localhost
+postmaster@domain02.com zhang@domain02.com
+
+postmap /etc/postfix/virtual
+
+
+
+
+# 多域名发件身份（关键）
+# 如果不做特殊配置，从 domain02.com 发出的邮件可能显示发件人为 user@mail.domain01.com。需让 Postfix 根据发件域动态调整 HELO 标识 。
+
+vim /etc/postfix/sender_transport
+cat /etc/postfix/sender_transport
+@domain01.com    smtp -o smtp_helo_name=domain01.com
+@domain02.com smtp-zhang: #使用该方式，上面的方式经过测试无法使用了
+
+postmap /etc/postfix/sender_transport
+
+systemctl restart postfix
+
+# 配置 Dovecot 接收与认证
+# Postfix 只负责投递，用户收信需通过 Dovecot 的 IMAP 或 LMTP 读取。
+
+vim /etc/dovecot/conf.d/10-mail.conf
+
+# %d 是域名，%n 是用户名，这样两个域名的邮件会分目录存放
+# Dovecot 2.3 and before
+mail_location = maildir:/var/vmail/%d/%n/Maildir
+
+# Dovecot 2.4 
+# zqq mail_driver = mbox #这个可能会导致问题，文件存储问题
+mail_driver = maildir
+#全局默认，会被userdb中的home覆盖
+mail_home = /home/%{user | username}
+# zqq mail_path = %{home}/mail
+mail_path = /var/vmail/%{user | domain}/%{user | username}/Maildir
+#zqq mail_inbox_path = /var/mail/%{user} #注销改行
+
+
+
+
+
+
+# 配置 LMTP 投递（让 Postfix 把信交给 Dovecot）
+vim /etc/dovecot/conf.d/10-master.conf
+#该权限配置为600,仅postfix可用即可
+service lmtp {
+  unix_listener /var/spool/postfix/private/dovecot-lmtp {
+    mode = 0600
+    user = postfix
+    group = postfix
+  }
+}
+
+service auth {
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0666
+  }
+}
+
+
+vim /etc/postfix/main.cf
+
+
+systemctl restart postfix dovecot
+
+# postmaster@domain02.com 被转发给 root@localhost，正是因为缺少这个别名数据库，导致本地投递失败。现在补上这个文件，并明确 root 的最终去向，队列里被搁置的邮件（deferred）就会恢复正常投递。
+vim /etc/aliases
+# Basic system aliases -- these MUST be present
+MAILER-DAEMON: postmaster
+# postmaster: root
+
+# General redirections for system accounts
+# root: root@domain02.com
+
+
+# 生成别名数据库
+newaliases
+# 或使用 postalias
+postalias /etc/aliases
+
+#postfix 配置虚拟用户的alias
+vim /etc/postfix/transport
+# 保持 user1 默认走 LMTP（或者显式指定，但通常不需要）
+# 仅针对 user2 显式指定使用 Postfix 原生的 virtual 投递
+# user01@domain02.com 是虚拟用户
+user02@domain02.com   virtual:
+
+
+
+# Postfix 配置（发信/收信 TLS）
+
+# 第一步：创建 SNI 映射文件
+# 创建 /etc/postfix/sni_map，格式为：域名 证书路径 私钥路径。
+# Postfix 在加载 SNI 证书链时，强制要求 私钥必须放在最前面，然后才是服务器证书和中间证书。
+
+cat /etc/letsencrypt/live/domain01.com/privkey.pem &#x5c;
+    /etc/letsencrypt/live/domain01.com/fullchain.pem &#x5c;
+    &#x3e; /etc/postfix/sni-domain01.com.pem
+
+cat /etc/letsencrypt/live/domain02.com/privkey.pem &#x5c;
+    /etc/letsencrypt/live/domain02.com/fullchain.pem &#x5c;
+    &#x3e; /etc/postfix/sni-domain02.com.pem
+
+chmod 600 /etc/postfix/sni-domain01.com.pem
+chmod 600 /etc/postfix/sni-domain02.com.pem 
+
+
+vim /etc/postfix/sni_map
+mail.domain01.com    /etc/postfix/sni-domain01.com.pem
+mail.domain02.com  /etc/postfix/sni-domain02.com.pem
+
+
+# 生成哈希表：
+postmap /etc/postfix/sni_map
+
+
+
+# Dovecot 配置（收信 IMAP/POP3 TLS）
+vim /etc/dovecot/conf.d/10-ssl.conf
+ssl = yes
+
+# 默认证书
+ssl_server_cert_file = /etc/letsencrypt/live/domain01.com/fullchain.pem
+ssl_server_key_file = /etc/letsencrypt/live/domain01.com/privkey.pem
+
+# 为 domain02.com 单独指定证书
+local_name mail.domain02.com {
+  ssl_server_cert_file = /etc/letsencrypt/live/domain02.com/fullchain.pem
+  ssl_server_key_file = /etc/letsencrypt/live/domain02.com/privkey.pem
+}
+
+
+# 重启 Dovecot：systemctl restart dovecot
+
+
+# 验证与测试
+# 测试 domain01.com
+openssl s_client -connect mail.domain01.com:25 -servername mail.domain01.com -starttls smtp
+# 测试 domain02.com
+openssl s_client -connect mail.domain01.com:25 -servername mail.domain02.com -starttls smtp
+
+
+
+# 配置tls日志等级3,用于更详细的日志。
+postconf -e &#x22;smtpd_tls_loglevel = 3&#x22;
+
+
+
+
+# 虚拟用户 Passwd-file + Static Userdb（推荐，真正不创建系统用户）
+# 用文本文件存密码，用静态配置指定所有邮件归属到那个已经存在的 vmail 用户，完全不需要 useradd 任何邮箱账户。
+# 创建密码文件
+touch /etc/dovecot/users
+chown postfix:dovecot /etc/dovecot/users
+chmod 440 /etc/dovecot/users
+
+
+# 用户密码生成方式
+doveadm pw -s SHA512-CRYPT
+或
+doveadm pw -s SHA512-CRYPT -p &#x27;你的密码&#x27;
+vim /etc/dovecot/users
+# format : user:password:uid:gid:gecos:home:shell:extra_fields
+user01@domain02.com:{SHA512-CRYPT}$6$xObSqiVz.... #这种可能会导致问题，直接使用完全形式
+admin@domain02.com:{SHA512-CRYPT}$6$xO...:5000:5000::/var/vmail/domain02.com/root::
+root@domain02.com:{SHA512-CRYPT}$6$xOb...:5000:5000::/var/vmail/domain02.com/admin::
+
+
+
+# 配置 Dovecot 认证
+vim /etc/dovecot/conf.d/10-auth.conf
+auth_allow_cleartext = no #Dovecot 2.4
+auth_mechanisms = plain login
+
+#!include auth-system.conf.ext
+# 取消注释 auth-passwdfile.conf.ext
+!include auth-passwdfile.conf.ext
+
+
+# 验证确认输出包含 plain 和 login
+doveconf -n | grep auth_mechanisms
+
+# 检查并调整 /etc/dovecot/conf.d/auth-passwdfile.conf.ext，指定密码文件路径与加密方案
+vim /etc/dovecot/conf.d/auth-passwdfile.conf.ext
+passdb passwd-file {
+  auth_username_format = %{user}
+  passwd_file_path = /etc/dovecot/users
+}
+
+userdb passwd-file {
+  auth_username_format = %{user}
+  passwd_file_path = /etc/dovecot/users
+}
+
+
+
+# 验证： 命令正常输出具名的 passdb passwd-file 与 userdb passwd-file 配置块，且无 Fatal 报错。
+doveconf -n passdb userdb
+
+# 验证用户配置正确
+doveadm user admin@domain02.com
+
+
+能看到 domain02.com 与对应映射文件路径
+postconf virtual_mailbox_domains virtual_mailbox_maps virtual_alias_maps
+
+
+
     </details></td><td>postfix install</td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary>postfix conf</summary>
 <details><summary>postfix 虚拟用户 archwik</summary>
 https://wiki.archlinux.org/title/Virtual_user_mail_system_with_Postfix,_Dovecot_and_Roundcube #参考链p接
 </details>
+
+
     </details></td><td>postfix conf</td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary>mail 相关命令</summary>
 pacman -S mailx #安装mail命令
 
@@ -98,7 +448,7 @@ Ctrl+d
 # -v：执行时，显示详细的信息。</details>
 
     </details></td><td>mail</td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary>邮箱域名配置</summary>
 A mail
 A imap
@@ -106,27 +456,99 @@ A smtp
 A pop
 MX ＠ mail.a.b.#注意，最后面有个点
     </details></td><td>邮箱域名</td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary>dove 命令</summary>
 doveconf #查看dovecot的配置信息
+doveconf -n #查看dovecot的配置信息
+# 或者直接查询某个用户的邮件路径
+doveadm user user01@domain02.com
     </details></td><td>dove 组件</td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
+    <tr><td><details style="white-space:pre-wrap;"><summary>邮件发送之旅</summary>
+1. 用户在邮件客户端（MUA mail user agent）中填写收件人信息(user@receiverMailServer.com)，填写subject和邮件内容，并点击发送
+
+2. MUA查看配置文件并连接邮件服务器。
+	1. 读取SMTP服务器参数，并解析smtp.senderMailServer.com的A记录
+	2. 使用SMTP（Simple Mail Transfer Protocol）协议进行发信。【注意：】（IMAP Internet Message Access Protocol 是收件协议）
+	3. MUA连接发件人服务器的非加密端口（TCP25）或加密端口（TCP645）
+	4. MUA与服务器使用SMTP进行交互，告知自己的身份（EHLO/HELO），启用SMTP AUTH 扩展接受密码认证。
+	5. 依次发送 MAIL FROM（发件人地址）和 RCPT TO（收件人地址）
+	6. 服务器会检查地址格式及是否在可转发范围内。
+	7. 传输内容：发送 DATA 命令后，客户端传输邮件头（主题、发件人显示名等）和正文（含附件编码），以 &#x3c;CR&#x3e;&#x3c;LF&#x3e;.&#x3c;CR&#x3e;&#x3c;LF&#x3e; 结束。
+
+3. 收件服务器进行域名确认，是否是本地域名
+4. 发件到其他服务器
+	1. DKIM 通过数字签名技术
+		1. 发件服务器在发送前，使用私钥对邮件正文及选定的头部字段（如 From、Subject）计算签名，并将签名信息写入 DKIM-Signature 头部。
+		2. DKIM-Signature 头部 : d=：签名域名Signing Domain s=：选择器（Selector）用于区分同一域名下的不同密钥
+		3. 值：s=emaildelivery ; d=oracle.cloud.com
+	2. 发件服务器通过 DNS 查询收件人域名对应的 MX 记录，找到负责接收该域邮件的目标服务器 IP。
+		1. 解析收件人地址user@receiverMailServer.com，分离出收件人邮件服务器域名receiverMailServer.com
+		2. 查询MX记录 dig MX receiverMailServer.com，获取到MX对应的域名 mx1.receiverMailServer.com mx2.receiverMailServer.com
+		3. 查询A记录 MX 记录对应的域名的A记录 dig mx1.receiverMailServer.com，获取到收件服务器的IP地址
+	3. SMTP 转发：发件服务器作为客户端，再次通过 SMTP 协议连接目标服务器，重复上述 MAIL FROM、RCPT TO、DATA 的对话过程，将邮件“推”过去。
+		虽然不用用户密码，但在某些受控场景下，服务器之间也会建立信任。
+		例如，企业内网的两台中继服务器之间，可能通过 IP 白名单（只信任特定 IP）或 TLS 证书 来相互认证，而不是传递用户密码。
+	4. 存储转发：如果目标服务器暂时不可达，邮件会暂存在发件服务器的队列中，稍后重试，而非直接丢失。
+
+5. 收件人服务器获取邮件并进行验证
+	收件人服务器对发件人服务器进行验证
+		SPF验证：收件方根据SPF核对发件服务器的 IP 地址是否合法
+			收件服务器提取 SMTP 连接中的发件人域名（通常是 MAIL FROM 或 HELO 中的域名），查询其 DNS 中的 SPF 记录
+				dig TXT senderMailServer.com
+				&#x22;v=spf1 ip4:115.124.21.0/24 ip4:8.221.28.0/22 include:spfdm-global-1.aliyun.com -all&#x22; #含有嵌入的include
+				dig TXT spfdm-global-1.aliyun.com #查询嵌入
+				&#x22;v=spf1 ip4:115.124.24.0/24 ip4:8.219.27.0/24 -all&#x22;
+				-all (硬失败)：未授权的 IP 直接拒绝，最严格，推荐使用。
+				~all (软失败)：标记为可疑但通常仍接收，用于过渡期。
+				?all (中性)：不发表意见，由接收方自行决定。
+		DKIM验证：验证邮件内容是否完整、未被篡改
+			收件服务器收到后，根据签名中的域名（d= 标签）和选择器（s= 标签）去 DNS 查询对应的公钥，验证签名是否有效。
+			根据 RFC 标准，需将 s= 和 d= 拼接到 _domainkey 子域下：&#x3c;选择器&#x3e;._domainkey.&#x3c;签名域名&#x3e;
+			emaildelivery._domainkey.oracle.cloud.com
+			进行密钥查询：dig TXT emaildelivery._domainkey.oracle.cloud.com
+			&#x22;p=（公钥）&#x22;
+			DNS 返回的 TXT 记录如果被拆成多段字符串，需要将它们直接拼接（中间无空格）才是完整的公钥。如果查不到记录，说明该选择器不存在，签名验证通常会失败。
+		DMARC：统一对齐与策略执行
+			查询域名所有者是否通过 DNS 发布 DMARC 记录。
+				指示收件方对未通过 DMARC 检查的邮件采取什么动作：none（不处理）、quarantine（隔离/扔垃圾箱）或 reject（直接拒收）。
+				dig TXT _dmarc.yourdomain.com
+				&#x22;v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:rua@blmpb.com&#x22;
+				v=DMARC1：声明协议版本。
+				p=none：策略为“不处理”，仅监控。
+				rua=mailto:...：接收汇总报告的邮箱地址，请替换为你自己的邮箱。
+				这防止了攻击者利用自己的有效 SPF/DKIM 域名，却在 From 头里冒充你的品牌。
+			DMARC 本身不直接验证邮件，而是利用 SPF 和 DKIM 的结果，并解决一个关键问题：确保通过验证的域名，与用户看到的 From 头域名一致（即“对齐”）。
+			只有当 SPF 通过且其验证的域名与 From 头域名一致（SPF 对齐），或者 DKIM 通过且签名域名与 From 头域名一致（DKIM 对齐）时，DMARC 才算通过。
+
+
+
+
+
+服务器上的投递代理（MDA）将邮件放入对应账户的收件箱
+邮件抵达收件服务器后，会存入收件人的专属邮箱空间。
+
+收件人并不会被自动“推送”收到邮件，需主动去“拉取”。
+通过 POP3（通常下载到本地）或 IMAP（在服务器上管理文件夹）协议，向服务器验证身份并获取邮件内容
+
+
+
+
+    </details></td><td>postfix</td></tr>
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
-        <!-- 分割线 -->
+	<!-- 分割线 -->
     <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
-        <!-- 分割线 -->
-    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
-    </details></td><td></td></tr>
-        <!-- 分割线 -->
-      </tbody>
+	<!-- 分割线 -->
+	</tbody>
     </table>
     <div class="table-footer">yumsion 2026-07-05 11:51:18 </div>
   </div>

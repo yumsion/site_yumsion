@@ -59,22 +59,80 @@
       </thead>
       <tbody>
         <!-- 静态数据行，完全在HTML中填充，不通过JS生成 -->
-    <tr><td><details><summary>阿里云产品链接</summary>
+    <tr><td><details style="white-space:pre-wrap;"><summary>阿里云产品链接</summary>
 <a href="https://hdm.console.aliyun.com/" target="_blank">瑶池数据库 数据库自治服务 DAS Agent 慢日志 SQL洞察 安全审计 </a></br>
 【实例监控】 查看实时QPS,活跃会话
 【实例列表】 查看目前的实例列表，并查看并管理{运维服务|安全服务|审计日志服务}的开通或关闭
     </details></td><td>阿里云 链接</td></tr>
         <!-- 分割线 -->
-    <tr><td><details><summary></summary>
+    <tr><td><details style="white-space:pre-wrap;"><summary>使用阿里云shell cli管理阿里云资源</summary>
+阿里云命令行 (Cloud Shell)
+https://shell.aliyun.com
+aliyun ecs DescribeSecurityGroups --RegionId --RegionId cn-qingdao
+aliyun version
+shell@Alicloud:~$ aliyun version
+Segmentation fault
+【有故障】报错，该版本可能有问题
+
+/bin/bash -c &#x22;$(curl -fsSL https://aliyuncli.alicdn.com/install.sh)&#x22;
+在本地电脑下载阿里云 CLI 的安装包（可以上述shell脚本或从官方页面或 GitHub Releases 获取）
+
+配置好 AccessKey（aliyun configure）
+管理员在RAM后台安装第三方应用
+https://ram.console.aliyun.com/users/
+https://ram.console.aliyun.com/applications
+左侧导航栏寻找 “集成管理” 或类似的菜单项，进入后找到 “OAuth 应用” 或 “第三方应用” 页面。
+切换到 “第三方应用” 页签。
+点击 “安装官方应用” 按钮。
+在弹出的对话框中，选择 “官方 CLI” 或 official-cli，然后确认安装。
+完成安装后，official-cli 就会出现在第三方应用列表里。
+进入该应用的详情页，在 “允许访问的身份” 页签下，把你当前使用的 RAM 用户或角色添加进去
+
+
+
+aliyun configure --mode OAuth --profile default
+
+Alibaba Cloud CLI telemetry is enabled by default to improve product reliability and usability. It does not collect credentials, account identifiers, command argument values, or business payloads
+. To disable it, run &#x22;aliyun configure telemetry disable&#x22; or set ALIBABA_CLOUD_CLI_TELEMETRY_DISABLE=1.
+Configuring profile &#x27;default&#x27; in &#x27;OAuth&#x27; authenticate mode...
+OAuth Site Type (CN: 0 or INTL: 1, default: CN): 
+
+
+
+
+完成浏览器授权：命令执行后，CLI 会尝试自动打开浏览器。请在浏览器中登录你的阿里云账号并点击“授权”。如果浏览器没有弹出，复制终端里显示的 SignIn url 到浏览器手动打开即可。
+设置默认项：授权成功后回到终端，根据提示输入默认地域（例如 cn-qingdao）和语言（输入 zh 表示中文）。-1
+验证是否成功：运行以下命令，如果返回了你的账号 ID (AccountId) 和身份信息 (Arn)，就说明配置成功了。
+aliyun sts get-caller-identity
+
+
+#查看青岛区域安全组配置 
+aliyun ecs DescribeSecurityGroups --RegionId cn-qingdao
+
+#查具体规则：拿到 SecurityGroupId 后，查看其入方向（ingress）和出方向（egress）的具体放行规则。
+aliyun ecs DescribeSecurityGroupAttribute --RegionId &#x3c;地域ID&#x3e; --SecurityGroupId &#x3c;安全组ID&#x3e; --Direction ingress
+
+
+
+
+
+
+
+    </details></td><td>阿里云 shell cli</td></tr>
+        <!-- 分割线 -->
+    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
         <!-- 分割线 -->
-    <tr><td><details><summary></summary>
+    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
         <!-- 分割线 -->
-    <tr><td><details><summary></summary>
+    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
         <!-- 分割线 -->
-    <tr><td><details><summary></summary>
+    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
+    </details></td><td></td></tr>
+        <!-- 分割线 -->
+    <tr><td><details style="white-space:pre-wrap;"><summary></summary>
     </details></td><td></td></tr>
         <!-- 分割线 -->
       </tbody>

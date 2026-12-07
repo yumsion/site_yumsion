@@ -272,6 +272,134 @@ wlan service-template st01</br>
 
     </details></td><td>H3C 无线模板</td></tr>
         <!-- 分割线 -->
+    <tr><td style="white-space:pre-warp;"><details><summary>无线使用密码认证</summary>
+wlan service-template b2f2s_wifi
+ description description01
+ ssid ssid01
+ vlan 131
+ client forwarding-location ap vlan 131
+ user-isolation enable
+ akm mode psk
+ preshared-key pass-phrase cipher .....
+ cipher-suite ccmp
+# tkip 被认为是低安全度
+ cipher-suite tkip
+ security-ie rsn
+ security-ie wpa
+ service-template enable
+
+    </details></td><td>h3c wlan service-template</td></tr>
+        <!-- 分割线 -->
+    <tr><td style="white-space:pre-warp;"><details><summary>无线使用802.1x认证</summary>
+radius scheme feilian
+ primary authentication RADIUS_SERVER_IP key cipher ....
+ primary accounting RADIUS_SERVER_IP key cipher ....
+ secondary authentication RADIUS_SERVER_IP key cipher ....
+ secondary accounting RADIUS_SERVER_IP key cipher ....
+ key authentication cipher ....
+ key accounting cipher ....
+ user-name-format keep-original
+
+
+domain feilian
+ authentication lan-access radius-scheme feilian none
+ authorization lan-access radius-scheme feilian none
+ accounting lan-access radius-scheme feilian none
+
+
+
+wlan service-template ssid01
+ ssid ssid01
+ vlan 14
+ client forwarding-location ap vlan 14
+ user-isolation enable
+ akm mode dot1x
+ cipher-suite ccmp
+# 移除 TKIP ，网络彻底摆脱了这个不安全的旧协议，同时也解除了之前提到的速率限制（因为 TKIP 会迫使设备回退到低速模式）
+# 只要 cipher-suite tkip 还存在于配置中，苹果手机就会根据它的安全策略，判定这个网络“不安全”，并可能以 TKIP 方式去关联或直接给出警告。
+ undo cipher-suite tkip
+ security-ie rsn
+# 配置 AP 在发送的无线信号广播（Beacon 和探查响应帧）中，不再携带 WPA 信息元素（WPA IE）。
+# 对于较新的设备（支持 WPA2）：没有任何影响。
+# 对于非常老旧的设备（仅支持 WPA）：这些设备在扫描时会因为找不到 WPA 标识，而无法识别或拒绝连接这个网络。
+# 在 H3C 的文档中，WPA + TKIP 的组合通常就是为这类早期老设备保留的兼容方案。
+ undo security-ie wpa
+ client-security authentication-mode dot1x
+ dot1x domain feilian
+ ft enable
+ service-template enable
+    </details></td><td>h3c wlan service-template</td></tr>
+        <!-- 分割线 -->
+    <tr><td style="white-space:pre-warp;"><details>无线使用密码认证并通过哑终端mac认证进行联网<summary></summary>
+radius scheme feilian
+ primary authentication RADIUS_SERVER_IP key cipher ....
+ primary accounting RADIUS_SERVER_IP key cipher ....
+ secondary authentication RADIUS_SERVER_IP key cipher ....
+ secondary accounting RADIUS_SERVER_IP key cipher ....
+ key authentication cipher ....
+ key accounting cipher ....
+ user-name-format keep-original
+
+
+domain feilian
+ authentication lan-access radius-scheme feilian none
+ authorization lan-access radius-scheme feilian none
+ accounting lan-access radius-scheme feilian none
+
+wlan service-template ssidiot
+ ssid ssidiot
+ client forwarding-location ap vlan 10
+ client forwarding-location ap vlan 101
+ client forwarding-location ap vlan 140
+ akm mode psk
+ preshared-key pass-phrase cipher ...
+ cipher-suite ccmp
+ cipher-suite tkip
+ security-ie rsn
+ security-ie wpa
+ client-security authentication-mode mac
+ mac-authentication domain feilian
+ service-template enable
+    </details></td><td>h3c wlan service-template</td></tr>
+        <!-- 分割线 -->
+    <tr><td style="white-space:pre-warp;"><details><summary>飞连portal认证</summary>
+radius scheme feilian_guest
+ primary authentication RADIUS_SERVER_IP 3812 key cipher ...
+ primary accounting RADIUS_SERVER_IP 3813 key cipher ...
+ secondary authentication RADIUS_SERVER_IP 3812 key cipher ...
+ secondary accounting RADIUS_SERVER_IP 3813 key cipher ...
+ key authentication cipher ...
+ key accounting cipher ...
+ timer realtime-accounting 1
+ user-name-format keep-original
+
+
+domain feilian_guest
+ authentication portal radius-scheme feilian_guest
+ authorization portal radius-scheme feilian_guest
+ accounting portal radius-scheme feilian_guest
+
+
+portal web-server feilian_guest
+ url https://COMPANY_NAME.feilian.cn/api/emgr/v1/wifi/portal/redirect/guest/1047
+ url-parameter apmac value MAC_ADDR_FORMAT
+ url-parameter nasip value AC_IPADDR
+ url-parameter userip source-address
+
+portal server guest-portal
+ ip RADIUS_SERVER_IP key cipher ...
+
+wlan service-template feilian-guest
+ ssid ssid01
+ vlan 200
+ client forwarding-location ap vlan 300
+ portal enable method direct
+ portal domain feilian_guest
+ portal apply web-server feilian_guest
+ service-template enable
+
+    </details></td><td>h3c wlan service-template</td></tr>
+        <!-- 分割线 -->
     <tr><td style="white-space:pre-warp;"><details><summary></summary>
     </details></td><td></td></tr>
         <!-- 分割线 -->
